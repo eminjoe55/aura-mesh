@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Productivity Calendar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.9/index.global.min.js'></script>
+    <style>
+        /* Add some specific styles for the calendar container */
+        .calendar-container { max-width: 900px; }
+        .fc-event { font-size: 0.8em !important; } /* Make event text a bit smaller */
+    </style>
+</head>
+<body>
+
+<div class="container calendar-container">
+    <div class="todo-header">
+        <h1>🗓️ Productivity Calendar</h1>
+        <a th:href="@{/}" style="font-size: 1.5rem; color: #0d6efd;" title="Back to To-Do List">
+            <i class="fa-solid fa-list-check"></i>
+        </a>
+    </div>
+
+    <div id='calendar'></div>
+</div>
+
+<script>
+  // This code runs after the entire page has loaded.
+  document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar');
+    
+    // Create a new FullCalendar instance.
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,timeGridWeek'
+      },
+      
+      // THIS IS THE MAGIC PART!
+      // The 'events' property tells FullCalendar where to get its data.
+      // It will automatically make a request to our backend API endpoint,
+      // receive the JSON, and draw the events on the calendar for us.
+      events: '/api/productivity-data' 
+    });
+    
+    // Render the calendar on the page.
+    calendar.render();
+  });
+</script>
+
+</body>
+</html>

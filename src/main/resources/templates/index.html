@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <div class="todo-header">
+        <h1>My To-Do List</h1>
+
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a th:href="@{/calendar}" style="font-size: 1.5rem; color: #0d6efd;" title="View Calendar">
+                <i class="fa-solid fa-calendar-days"></i>
+            </a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" id="logout-btn" title="Logout">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <form th:action="@{/add}" method="post" class="add-form">
+        <input type="text" name="description" class="form-control" placeholder="What needs to be done?" required/>
+        <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <ul class="todo-list">
+        <li th:each="todo : ${todos}" class="todo-item" th:classappend="${todo.completed} ? 'completed' : ''">
+            
+            <form th:action="@{/toggle/{id}(id=${todo.id})}" method="post" onchange="this.submit()" style="display: contents;">
+                 <input type="checkbox" th:id="'todo-' + ${todo.id}" th:checked="${todo.completed}" />
+                 <label th:for="'todo-' + ${todo.id}">
+                     <span class="custom-checkbox"></span>
+                     <span th:text="${todo.description}"></span>
+                 </label>
+            </form>
+
+            <form th:action="@{/delete/{id}(id=${todo.id})}" method="post">
+                <button type="submit" class="delete-btn" title="Delete To-Do">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </form>
+        </li>
+    </ul>
+
+</div>
+
+</body>
+</html>

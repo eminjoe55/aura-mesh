@@ -1,0 +1,10 @@
+<h2>🔥 Habit Tracker</h2>
+<ul class="habit-list">
+    <li th:each="habit : ${habits}">
+        <span th:text="${habit.name}"></span>
+        <span class="streak" th:text="'Streak: ' + ${habit.currentStreak}"></span>
+        <form th:action="@{/habits/complete/{id}(id=${habit.id})}" method="post">
+            <button type="submit">Complete Today</button>
+        </form>
+    </li>
+</ul>

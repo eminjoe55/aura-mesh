@@ -1,0 +1,178 @@
+/* src/main/resources/static/css/style.css */
+
+/* Import a modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* --- General Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    color: #0d6efd;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* --- Form & Button Styles --- */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    border-color: #86b7fe;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+}
+
+/* --- To-Do List Specific Styles --- */
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#logout-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#logout-btn:hover {
+    color: #a71d2a;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 5px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.todo-item:last-child {
+    border-bottom: none;
+}
+
+.todo-item:hover {
+    background-color: #f8f9fa;
+}
+
+.todo-item label {
+    flex-grow: 1;
+    margin-left: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    position: relative;
+}
+
+.todo-item.completed label {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+/* Custom Checkbox */
+.todo-item input[type="checkbox"] {
+    display: none; /* Hide the default checkbox */
+}
+
+.todo-item .custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+}
+
+.todo-item.completed .custom-checkbox {
+    border-color: #0d6efd;
+    background-color: #0d6efd;
+}
+
+.todo-item .custom-checkbox::after {
+    content: '';
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 1px;
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.todo-item.completed .custom-checkbox::after {
+    display: block;
+}
+
+
+/* Delete Button */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #adb5bd;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+    visibility: hidden; /* Hide by default */
+    opacity: 0;
+}
+
+.todo-item:hover .delete-btn {
+    visibility: visible; /* Show on hover */
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    color: #dc3545;
+}

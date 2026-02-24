@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <i class="fa-solid fa-right-to-bracket"></i> Login
+        </h1>
+
+        <div th:if="${successMessage}" class="alert alert-success" style="color:green; text-align:center; margin-bottom:15px;" th:text="${successMessage}">
+        </div>
+        <div th:if="${param.error}" class="alert alert-danger" style="color:red; text-align:center; margin-bottom:15px;">
+            Invalid username or password.
+        </div>
+        <div th:if="${param.logout}" class="alert alert-success" style="color:green; text-align:center; margin-bottom:15px;">
+            You have been logged out.
+        </div>
+
+        <form th:action="@{/login}" method="post" autocomplete="off">
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="username" name="username" class="form-control" placeholder="Username" required autofocus autocomplete="off"/>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <input type="password" id="password" name="password" class="form-control" placeholder="Password" required autocomplete="off"/>
+            </div>
+            <div style="display: grid; margin-bottom: 20px;">
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </div>
+        </form>
+        
+        <div style="text-align: center;">
+            <span>Don't have an account? <a th:href="@{/register}">Sign up here</a></span>
+        </div>
+    </div>
+</body>
+</html>
